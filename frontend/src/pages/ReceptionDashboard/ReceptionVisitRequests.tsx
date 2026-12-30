@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CalendarDays, CheckCircle2, Download, Filter, Search, XCircle } from 'lucide-react'
 
 import { readVisitorRecords, saveVisitorRecords, type Visitor } from '../AdminDashboard/visitorData'
+import { FIXED_VISIT_SLOTS, receptionApi } from './receptionApi'
 import { exportCsv } from './exportCsv'
 import './ReceptionVisitRequests.css'
 
@@ -28,6 +29,16 @@ export default function ReceptionVisitRequests({ query }: Props) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
+  useEffect(() => {
+    receptionApi.getVisits()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setVisits(data as Visitor[])
+        }
+      })
+      .catch(() => {})
+  }, [])
+
   const filtered = useMemo(() => visits.filter(visit => {
     const text = `${visit.visitorId} ${visit.name} ${visit.email} ${visit.resident} ${visit.status}`.toLowerCase()
     return text.includes(query.trim().toLowerCase()) &&
@@ -49,13 +60,14 @@ export default function ReceptionVisitRequests({ query }: Props) {
   }
 
   const updateStatus = (visit: Visitor, status: Visitor['status']) => {
+    receptionApi.updateVisit(visit.id, { status }).catch(() => {})
     persist(visits.map(item => item.id === visit.id ? { ...item, status } : item))
   }
 
   const openReschedule = (visit: Visitor) => {
     setRescheduling(visit)
     setVisitDate(visit.visitDate)
-    setVisitTime(visit.visitTime)
+    setVisitTime(FIXED_VISIT_SLOTS.includes(visit.visitTime as (typeof FIXED_VISIT_SLOTS)[number]) ? visit.visitTime : FIXED_VISIT_SLOTS[0])
     setError('')
   }
 
@@ -66,6 +78,7 @@ export default function ReceptionVisitRequests({ query }: Props) {
       setError('Choose today or a future date for the rescheduled visit.')
       return
     }
+    receptionApi.updateVisit(rescheduling.id, { visitDate, visitTime, status: 'Rescheduled' }).catch(() => {})
     const updated = visits.map(item => item.id === rescheduling.id
       ? { ...item, visitDate, visitTime, status: 'Rescheduled' as const }
       : item)
@@ -124,7 +137,9 @@ export default function ReceptionVisitRequests({ query }: Props) {
           <div className="reception-modal-heading"><div><span className="reception-kicker">VISIT COORDINATION</span><h3>Reschedule visit</h3><p>{rescheduling.name} · {rescheduling.resident}</p></div><button type="button" aria-label="Close" onClick={() => setRescheduling(null)}>×</button></div>
           <div className="reception-form-grid">
             <label>New visit date<input type="date" min={getToday()} value={visitDate} onChange={event => setVisitDate(event.target.value)} required /></label>
-            <label>New visit time<input type="time" value={visitTime} onChange={event => setVisitTime(event.target.value)} required /></label>
+            <label>New visit time (Fixed slots)<select value={visitTime} onChange={event => setVisitTime(event.target.value)} required>
+              {FIXED_VISIT_SLOTS.map(slot => <option key={slot} value={slot}>{slot}</option>)}
+            </select></label>
           </div>
           <div className="reception-modal-actions"><button type="button" className="reception-cancel-button" onClick={() => setRescheduling(null)}>Cancel</button><button type="submit" className="reception-primary-button">Save new time</button></div>
         </form>

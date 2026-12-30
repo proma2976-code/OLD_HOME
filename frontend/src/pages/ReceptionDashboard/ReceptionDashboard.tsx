@@ -131,7 +131,7 @@ export default function ReceptionDashboard() {
         <div className="reception-sidebar-bottom">
           <div className="reception-help">
             <HeartPulse size={20} />
-            <strong>Care with dignity</strong>
+            
             <span>Every resident matters.</span>
           </div>
           <button type="button" className="reception-menu-item reception-logout" aria-label="Sign out" title="Sign out" onClick={signOut}>

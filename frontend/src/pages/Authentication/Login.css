@@ -9,8 +9,8 @@
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #f1f7f4;
-  font-family: inherit;
+  background: transparent;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 /* LEFT VISUAL SECTION */
@@ -18,7 +18,7 @@
 .auth-visual {
   min-height: 100vh;
   padding: 45px 55px;
-  background: linear-gradient(145deg, #104d43, #176b59 65%, #205f4d);
+  background: linear-gradient(145deg, rgba(5,61,66,.82), rgba(9,185,155,.22));
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -131,17 +131,21 @@
   justify-content: center;
   padding: 40px;
   box-sizing: border-box;
-  background: #f5f9f6;
+  background: rgba(5, 61, 66, .20);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .auth-card {
   width: 100%;
   max-width: 430px;
   padding: 42px 38px;
-  background: #ffffff;
-  border: 1px solid #e6eee9;
+  background: var(--glass);
+  border: 1px solid var(--line);
   border-radius: 15px;
-  box-shadow: 0 12px 40px rgba(24, 72, 55, 0.07);
+  box-shadow: 0 18px 65px rgba(0, 24, 28, .28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   box-sizing: border-box;
 }
 
@@ -454,5 +458,196 @@
 
   .password-heading a {
     font-size: 10px;
+  }
+}
+
+.auth-page {
+  background:
+    linear-gradient(90deg, rgba(0, 36, 40, .74), rgba(0, 40, 47, .48)),
+    url('/src/assets/signup-bg.png') center / cover fixed;
+}
+
+.auth-visual,
+.auth-form-section {
+  background-color: transparent;
+}
+
+.auth-visual {
+  background-image: linear-gradient(90deg, rgba(0, 36, 40, .32), rgba(0, 40, 47, .08));
+}
+
+.auth-card {
+  background: rgba(8, 52, 58, .82);
+  border-color: rgba(215, 250, 255, .34);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.auth-card .form-label,
+.auth-card .security-note svg,
+.auth-page .brand-icon {
+  color: #28e0b5;
+}
+
+.auth-card h2,
+.auth-card form > label,
+.auth-card .password-heading label,
+.auth-card .remember,
+.auth-card .signup-prompt {
+  color: #f8fffe !important;
+}
+
+.auth-card .form-description,
+.auth-card .security-note {
+  color: #cfe6e4;
+}
+
+.auth-card .input-wrap {
+  background: rgba(4, 35, 41, .66);
+  border-color: rgba(215, 250, 255, .32);
+  color: #28e0b5;
+}
+
+.auth-card .input-wrap:focus-within {
+  background: rgba(4, 35, 41, .82);
+  border-color: #28e0b5;
+  box-shadow: 0 0 0 3px rgba(40, 224, 181, .18);
+}
+
+.auth-card .input-wrap input {
+  background: transparent;
+  color: #f8fffe;
+}
+
+.auth-card .input-wrap input::placeholder {
+  color: #cfe6e4;
+  opacity: 1;
+}
+
+.auth-card .eye-button {
+  color: #cfe6e4;
+}
+
+.auth-card .eye-button:hover,
+.auth-card .password-heading a,
+.auth-card .signup-prompt a {
+  color: #28e0b5;
+}
+
+.auth-card .primary-button {
+  background: linear-gradient(120deg, #28e0b5, #09b99b);
+  color: #042a2e;
+}
+
+.auth-card .primary-button:hover {
+  background: linear-gradient(120deg, #56edc8, #19caa9);
+}
+
+.auth-card .auth-divider {
+  color: #cfe6e4;
+}
+
+.auth-card .auth-divider::before,
+.auth-card .auth-divider::after,
+.auth-card .security-note {
+  border-color: rgba(215, 250, 255, .24);
+}
+
+.auth-card .remember input {
+  accent-color: #09b99b;
+}
+
+.auth-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f8fffe;
+}
+
+.auth-page .brand-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(215, 250, 255, .30);
+  border-radius: 13px;
+  background: rgba(40, 224, 181, .14);
+}
+
+.auth-page .brand h2 {
+  margin: 0;
+  color: #f8fffe;
+  font-size: 17px;
+}
+
+.auth-page .brand span {
+  display: block;
+  margin-top: 3px;
+  color: #cfe6e4;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.auth-page {
+  background-image: var(--scrim), url('/src/assets/signup-bg.png');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--oh-primary);
+}
+
+.auth-card {
+  background-color: var(--oh-glass);
+  border-color: var(--oh-line);
+  color: var(--oh-primary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.auth-card :is(h2, form > label, .password-heading label, .remember, .signup-prompt) {
+  color: var(--oh-primary) !important;
+}
+
+.auth-card :is(.form-description, .security-note) {
+  color: var(--oh-secondary);
+}
+
+.auth-card .input-wrap {
+  border-color: rgba(215, 250, 255, .34);
+  background-color: var(--oh-nested);
+  color: var(--oh-mint);
+}
+
+.auth-card .input-wrap input {
+  background-color: transparent;
+  color: var(--oh-primary);
+}
+
+.auth-card .input-wrap input::placeholder {
+  color: var(--oh-muted);
+  opacity: 1;
+}
+
+.auth-card :is(.password-heading a, .signup-prompt a) {
+  color: var(--oh-mint);
+}
+
+.auth-card :is(.eye-button, .security-note svg) {
+  color: var(--oh-mint);
+}
+
+.auth-card .primary-button {
+  background: linear-gradient(100deg, #37e1b6, #08c49f);
+  color: var(--oh-ink);
+}
+
+.auth-card .security-note {
+  border-color: rgba(215, 250, 255, .24);
+}
+
+@media (max-width: 650px) {
+  .auth-page {
+    background-attachment: scroll;
   }
 }

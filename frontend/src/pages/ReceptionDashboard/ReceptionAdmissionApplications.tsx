@@ -44,6 +44,19 @@ function formatDate(value: string) {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
 }
 
+function calculateAge(dob: string): number {
+  if (!dob) return 60
+  const birth = new Date(`${dob}T00:00:00`)
+  if (Number.isNaN(birth.getTime())) return 60
+  const now = new Date()
+  let age = now.getFullYear() - birth.getFullYear()
+  const monthDiff = now.getMonth() - birth.getMonth()
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < birth.getDate())) {
+    age -= 1
+  }
+  return Math.max(0, age)
+}
+
 export default function ReceptionAdmissionApplications({ query }: Props) {
   const [admissions, setAdmissions] = useState(readAdmissions)
   const [statusFilter, setStatusFilter] = useState('All')
@@ -82,6 +95,15 @@ export default function ReceptionAdmissionApplications({ query }: Props) {
 
   const createApplication = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const bdPhoneRegex = /^01\d{9}$/
+    if (!bdPhoneRegex.test(form.phone.trim())) {
+      setError('Contact number must be 11 digits and start with 01.')
+      return
+    }
+    if (!bdPhoneRegex.test(form.guardianPhone.trim())) {
+      setError('Guardian phone must be 11 digits and start with 01.')
+      return
+    }
     const nextNumber = admissions.reduce((maximum, item) => {
       const number = Number(item.applicationId.replace('ADM-', ''))
       return Number.isNaN(number) ? maximum : Math.max(maximum, number)
@@ -180,11 +202,14 @@ export default function ReceptionAdmissionApplications({ query }: Props) {
             <label>Applicant full name *<input required value={form.fullName} onChange={event => setForm({ ...form, fullName: event.target.value })} /></label>
             <label>Gender<select value={form.gender} onChange={event => setForm({ ...form, gender: event.target.value as AdmissionGender })}><option>Male</option><option>Female</option><option>Other</option></select></label>
             <label>Age *<input required type="number" min="60" value={form.age} onChange={event => setForm({ ...form, age: Number(event.target.value) })} /></label>
-            <label>Date of birth<input type="date" value={form.dateOfBirth} onChange={event => setForm({ ...form, dateOfBirth: event.target.value })} /></label>
-            <label>Contact number *<input required value={form.phone} onChange={event => setForm({ ...form, phone: event.target.value })} /></label>
+            <label>Date of birth<input type="date" value={form.dateOfBirth} onChange={event => {
+              const dob = event.target.value
+              setForm({ ...form, dateOfBirth: dob, age: calculateAge(dob) })
+            }} /></label>
+            <label>Contact number *<input required type="tel" maxLength={11} pattern="^01[0-9]{9}$" title="Must be 11 digits starting with 01" placeholder="01XXXXXXXXX" value={form.phone} onChange={event => setForm({ ...form, phone: event.target.value.replace(/\D/g, '').slice(0, 11) })} /></label>
             <label>Address *<input required value={form.address} onChange={event => setForm({ ...form, address: event.target.value })} /></label>
             <label>Guardian name *<input required value={form.guardianName} onChange={event => setForm({ ...form, guardianName: event.target.value })} /></label>
-            <label>Guardian phone *<input required value={form.guardianPhone} onChange={event => setForm({ ...form, guardianPhone: event.target.value })} /></label>
+            <label>Guardian phone *<input required type="tel" maxLength={11} pattern="^01[0-9]{9}$" title="Must be 11 digits starting with 01" placeholder="01XXXXXXXXX" value={form.guardianPhone} onChange={event => setForm({ ...form, guardianPhone: event.target.value.replace(/\D/g, '').slice(0, 11) })} /></label>
             <label>Relationship<input value={form.relationship} onChange={event => setForm({ ...form, relationship: event.target.value })} /></label>
             <label>Medical condition<input value={form.medicalCondition} onChange={event => setForm({ ...form, medicalCondition: event.target.value })} /></label>
             <label>Care requirement<input value={form.careRequirement} onChange={event => setForm({ ...form, careRequirement: event.target.value })} /></label>

@@ -1,0 +1,102 @@
+
+*{box-sizing:border-box}
+:root{--mint:#28e0b5;--mint2:#09b99b;--glass:rgba(17,74,85,.48);--line:rgba(215,250,255,.36)}
+
+html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f3ffff;background:#053d42}
+
+body{min-height:100vh;background-image:linear-gradient(90deg,rgba(0,36,40,.74),rgba(0,40,47,.48)),url('[bg]');background-position:center;background-size:cover;background-attachment:fixed;overflow-x:hidden}
+
+.page{width:100%;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:0;padding:clamp(20px,3.2vw,52px);align-items:stretch;overflow:hidden}
+
+.left{position:relative;min-width:0;min-height:calc(100vh - 6.4vw);padding:12px clamp(12px,2vw,32px) 22px 1vw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+
+.brand{display:flex;align-items:center;gap:16px;position:relative;z-index:2}
+.brandicon{width:66px;height:66px;color:var(--mint)}
+.brandname{font-size:clamp(26px,2.5vw,38px);font-weight:800;letter-spacing:.2px}
+.brandtag{font-size:14px;color:#d4eff0;margin-top:3px}
+
+.hero{position:relative;z-index:4;margin-top:clamp(24px,5vh,54px);max-width:460px}
+.eyebrow{color:#60f4d2;font-size:13px;letter-spacing:2px;font-weight:800;text-transform:uppercase;margin-bottom:24px}
+h1{font-size:clamp(44px,5vw,74px);line-height:1.08;letter-spacing:-2.5px;margin:0;font-weight:800}
+.accent{width:80px;height:5px;border-radius:5px;background:var(--mint);margin:24px 0}
+.desc{font-size:clamp(17px,1.5vw,21px);line-height:1.7;color:#e2f3f4;max-width:390px}
+
+
+.perks{display:flex;gap:clamp(7px,1vw,12px);position:relative;z-index:5;margin-top:auto;padding-top:24px;max-width:470px}
+.perk{flex:1;min-width:0;background:rgba(37,107,111,.3);border:1px solid rgba(195,247,249,.22);border-radius:20px;padding:16px 12px;text-align:center;backdrop-filter:blur(12px);transition:.22s ease}
+.perk:hover{transform:translateY(-3px) scale(1.025);border-color:rgba(49,232,189,.6);box-shadow:0 10px 26px rgba(0,0,0,.16)}
+.perkicon{width:48px;height:48px;border-radius:14px;background:rgba(25,200,164,.2);display:grid;place-items:center;margin:0 auto 10px;color:#83ffdf}
+.perk strong{font-size:13px;font-weight:650}
+
+.right{min-width:0;display:flex;justify-content:center;align-items:center;padding:clamp(10px,1.8vw,24px)}
+.formcard{width:min(100%,800px);border:1px solid rgba(221,250,255,.48);border-radius:30px;background:rgba(16,75,87,.48);backdrop-filter:blur(22px);box-shadow:0 18px 65px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.13);padding:clamp(28px,3vw,48px);animation:fadeUp .55s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.formhead{text-align:center;margin-bottom:28px}
+.formhead h2{font-size:clamp(27px,3vw,38px);margin:0 0 10px;letter-spacing:-.6px}
+.formhead p{font-size:16px;color:#d6eff2;margin:0;line-height:1.5}
+
+.roles{display:flex;gap:6px;border:1px solid rgba(210,250,255,.13);background:rgba(0,42,52,.22);padding:6px;border-radius:22px;margin-bottom:28px}
+.role{flex:1;border:0;background:transparent;color:#e7f6f7;padding:13px 9px;border-radius:17px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:9px}
+.role:hover{background:rgba(255,255,255,.09);transform:scale(1.015)}
+.role.active{background:linear-gradient(120deg,#35e1b9,#08bd9e);color:#002f34;box-shadow:0 4px 18px rgba(19,218,177,.2)}
+.role svg{width:20px;height:20px}
+
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 9px}
+.req{color:#ffb2a7}
+.inputwrap{position:relative}
+input{width:100%;height:58px;border-radius:16px;border:1px solid rgba(210,248,252,.25);background:rgba(174,231,238,.09);padding:0 48px 0 52px;color:#fff;font-size:15px;outline:none;transition:.2s}
+input::placeholder{color:#b5d4d9}
+input:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(32,222,178,.12);background:rgba(180,242,244,.12)}
+.fieldicon{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#c2e9ec;width:22px;height:22px;pointer-events:none}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.07);color:#d7f2f5;border-radius:11px;width:38px;height:38px;cursor:pointer;display:grid;place-items:center}
+.eye:hover{background:rgba(38,220,180,.2)}
+.eye svg{width:21px;height:21px}
+
+.submit{margin-top:34px;width:100%;height:62px;border-radius:40px;border:1px solid rgba(180,255,245,.42);background:linear-gradient(100deg,#37e1b6,#08c49f);color:#00383b;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(17,206,166,.2);transition:.2s}
+.submit:hover{transform:translateY(-2px) scale(1.006);box-shadow:0 15px 36px rgba(17,206,166,.28)}
+.submit:active{transform:scale(.995)}
+.signin{text-align:center;margin:22px 0 0;color:#dceff2;font-size:16px}
+.signin a{color:#39e5bf;font-weight:800;text-decoration:none;margin-left:12px}
+.signin a:hover{text-decoration:underline}
+.security{display:flex;justify-content:center;align-items:center;gap:9px;color:#a9cbd1;font-size:13px;margin-top:20px}
+.security svg{width:20px;height:20px}
+.note{font-size:11px;color:#9bbdc4;text-align:center;margin:14px 0 0;line-height:1.5}
+
+.toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(0,45,52,.9);border:1px solid rgba(61,230,190,.45);color:#edffff;padding:14px 20px;border-radius:15px;backdrop-filter:blur(15px);z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+
+@media(max-width:1000px){.page{grid-template-columns:minmax(0,1fr);padding:clamp(16px,3vw,28px);overflow:visible}
+.left{min-height:0;padding:10px 12px 0}
+.hero{margin-top:30px}
+.perks{max-width:none;margin-top:0;padding-top:12px}
+.right{padding:18px 0}
+}
+
+@media(max-width:650px){.page{padding:14px}
+.brandicon{width:52px;height:52px}
+.brandname{font-size:25px}
+.hero{margin-top:24px}
+h1{font-size:clamp(40px,11vw,46px)}
+.eyebrow{margin-bottom:15px}
+.desc{font-size:17px}
+.perks{gap:7px;padding-top:8px}
+.perk{padding:12px 6px;border-radius:15px}
+.perkicon{width:40px;height:40px}
+.perk strong{font-size:11px}
+.formcard{padding:23px 17px;border-radius:23px}
+.formhead h2{font-size:27px}
+.formhead p{font-size:14px}
+.roles{gap:3px;padding:4px;margin-bottom:23px}
+.role{font-size:12px;padding:12px 4px;gap:4px}
+.role svg{width:17px;height:17px}
+.fields{grid-template-columns:1fr;gap:17px}
+.field.full{grid-column:auto}
+input{height:54px}
+.submit{height:58px;margin-top:26px}
+}
+
+

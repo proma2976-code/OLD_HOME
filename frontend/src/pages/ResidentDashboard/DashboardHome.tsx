@@ -104,7 +104,7 @@ export default function DashboardHome({ query, onNavigate }: Props) {
           <div><small>NEXT MEAL</small><strong>{selectedMeal?.mealName ?? nextMeal?.name ?? 'Menu to be planned'}</strong><span>{nextMeal ? `${nextMeal.type} · ${nextMeal.time}` : 'Check Meals for today’s menu'}</span></div>
         </article>
         <article className="resident-summary-card">
-          <span className="resident-summary-icon resident-medicine-icon"><AlarmClock size={23} /></span>
+          <span className="resident-summary-icon resident-medicine-icon"><AlarmClock size={12} /></span>
           <div><small>NEXT MEDICINE</small><strong>{nextMedicine?.name ?? 'No medicine reminder'}</strong><span>{nextMedicine ? `${nextMedicine.time} · ${nextMedicine.dose}` : 'You are all caught up'}</span></div>
         </article>
         <article className="resident-summary-card">

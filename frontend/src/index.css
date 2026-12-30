@@ -2,16 +2,1918 @@
   box-sizing: border-box;
 }
 
+:root {
+  --oh-mint: #28e0b5;
+  --oh-mint-2: #09b99b;
+  --oh-glass: rgba(11, 56, 63, .84);
+  --oh-nested: rgba(16, 75, 87, .70);
+  --oh-line: rgba(215, 250, 255, .30);
+  --oh-primary: #f3ffff;
+  --oh-secondary: #d4eff0;
+  --oh-muted: #a5cfd4;
+  --oh-ink: #00383b;
+  --mint: var(--oh-mint);
+  --mint2: var(--oh-mint-2);
+  --teal-deep: #053d42;
+  --glass: var(--oh-glass);
+  --line: var(--oh-line);
+  --foreground: var(--oh-primary);
+  --scrim: linear-gradient(90deg, rgba(0, 36, 40, .74), rgba(0, 40, 47, .48));
+  --dashboard-panel: var(--oh-glass);
+  --dashboard-line: var(--oh-line);
+  --dashboard-text: var(--oh-primary);
+  --dashboard-muted: var(--oh-secondary);
+  --dashboard-mint: #28e0b5;
+  --dashboard-danger: #ff5c6c;
+  --dashboard-warning: #fbbf24;
+  --dashboard-success: #28e0b5;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--foreground);
+  background: var(--teal-deep);
+}
+
 html {
   scroll-behavior: smooth;
+  background: var(--teal-deep);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: var(--foreground);
+  background-color: var(--teal-deep);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-button, input {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+/* Shared dashboard chrome */
+.admin-shell,
+.reception-shell,
+.family-shell,
+.resident-shell,
+.nurse-layout,
+.kitchen-layout {
+  background: linear-gradient(135deg, #08383e, #174b52 58%, #203f4b);
+  color: var(--foreground);
+}
+
+.admin-sidebar,
+.reception-sidebar,
+.family-sidebar,
+.resident-sidebar,
+.nurse-sidebar,
+.kitchen-sidebar {
+  background: rgba(5, 61, 66, .94) !important;
+  border-right: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.admin-topbar,
+.reception-topbar,
+.family-topbar,
+.resident-topbar,
+.nurse-topbar,
+.kitchen-topbar {
+  background: rgba(8, 67, 73, .78) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--foreground);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Glass surfaces for existing dashboard cards and panels */
+[class*="-card"]:not(.auth-card),
+[class*="-panel"],
+[class*="-modal"],
+[class*="-section"],
+[class*="-table-wrap"] {
+  background: var(--glass) !important;
+  border-color: var(--line) !important;
+  color: var(--foreground);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 45px rgba(0, 24, 28, .18);
+}
+
+/* Keep existing controls readable over the teal treatment */
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea,
+.reception-shell input,
+.reception-shell select,
+.reception-shell textarea,
+.family-shell input,
+.family-shell select,
+.family-shell textarea,
+.resident-shell input,
+.resident-shell select,
+.resident-shell textarea,
+.nurse-layout input,
+.nurse-layout select,
+.nurse-layout textarea,
+.kitchen-layout input,
+.kitchen-layout select,
+.kitchen-layout textarea {
+  border-color: var(--line);
+  background: rgba(174, 231, 238, .09);
+  color: var(--foreground);
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder,
+.reception-shell input::placeholder,
+.reception-shell textarea::placeholder,
+.family-shell input::placeholder,
+.family-shell textarea::placeholder,
+.resident-shell input::placeholder,
+.resident-shell textarea::placeholder,
+.nurse-layout input::placeholder,
+.nurse-layout textarea::placeholder,
+.kitchen-layout input::placeholder,
+.kitchen-layout textarea::placeholder {
+  color: #b5d4d9;
+}
+
+.admin-shell button,
+.reception-shell button,
+.family-shell button,
+.resident-shell button,
+.nurse-layout button,
+.kitchen-layout button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Screenshot-inspired dashboard glass theme */
+:root {
+  --dashboard-bg: rgba(43, 91, 104, .30);
+  --dashboard-panel: rgba(8, 52, 58, .78);
+  --dashboard-panel-strong: rgba(8, 52, 58, .88);
+  --dashboard-sage: rgba(174, 205, 190, .34);
+  --dashboard-mint: #28e0b5;
+  --dashboard-mint-soft: #6fffd8;
+  --dashboard-line: rgba(215, 250, 255, .28);
+  --dashboard-text: #f8fffe;
+  --dashboard-muted: #cfe6e4;
+  --dashboard-danger: #ff5c6c;
+  --dashboard-warning: #fbbf24;
+  --dashboard-success: #28e0b5;
+  --dashboard-info: #79aee8;
+}
+
+.admin-shell,
+.reception-shell,
+.family-shell,
+.resident-shell,
+.nurse-layout,
+.kitchen-layout {
+  min-width: 0;
+  background:
+    radial-gradient(ellipse at 85% 8%, rgba(40, 224, 181, .10), transparent 36%),
+    linear-gradient(135deg, #08383e, #174b52 58%, #203f4b);
+  color: var(--dashboard-text);
+  overflow-x: hidden;
+}
+
+.admin-sidebar,
+.reception-sidebar,
+.family-sidebar,
+.resident-sidebar,
+.nurse-sidebar,
+.kitchen-sidebar {
+  background: linear-gradient(180deg, rgba(34, 83, 96, .88), rgba(28, 67, 78, .82)) !important;
+  border-right: 1px solid var(--dashboard-line);
+  box-shadow: 12px 0 38px rgba(12, 47, 57, .12);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+}
+
+.admin-topbar,
+.reception-topbar,
+.family-topbar,
+.resident-topbar,
+.nurse-topbar,
+.kitchen-topbar {
+  background: rgba(91, 132, 143, .34) !important;
+  border: 1px solid var(--dashboard-line) !important;
+  border-top: 0 !important;
+  border-right: 0 !important;
+  color: var(--dashboard-text) !important;
+  box-shadow: 0 10px 30px rgba(16, 52, 62, .10);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+}
+
+.admin-topbar h1,
+.reception-topbar h1,
+.family-topbar h1,
+.resident-topbar h1,
+.nurse-topbar h1,
+.kitchen-topbar h1,
+.welcome-row h2,
+.reception-welcome h2,
+.family-welcome h2,
+.resident-welcome h2,
+.nurse-welcome h1,
+.nurse-welcome h2,
+.kitchen-welcome h1,
+.kitchen-welcome h2 {
+  color: var(--dashboard-text) !important;
+}
+
+.admin-menu-item,
+.reception-menu-item,
+.family-menu-item,
+.resident-menu-item,
+.nurse-nav-item,
+.kitchen-nav-item {
+  color: #e5f1f1;
+  border: 1px solid transparent;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.admin-menu-item:hover,
+.reception-menu-item:hover,
+.family-menu-item:hover,
+.resident-menu-item:hover,
+.nurse-nav-item:hover,
+.kitchen-nav-item:hover {
+  background: rgba(129, 195, 184, .16);
+  border-color: rgba(220, 246, 245, .14);
+}
+
+.admin-menu-item.active,
+.reception-menu-item.reception-active,
+.family-menu-item.family-active,
+.resident-menu-item.resident-active,
+.nurse-nav-item.active,
+.kitchen-nav-item.active {
+  background: linear-gradient(135deg, rgba(58, 226, 184, .92), rgba(42, 190, 160, .82)) !important;
+  border-color: rgba(188, 255, 237, .36);
+  color: #073f43 !important;
+  box-shadow: 0 10px 24px rgba(29, 173, 145, .18);
+}
+
+.admin-sidebar .sidebar-help,
+.reception-sidebar .reception-help,
+.family-sidebar .family-help,
+.resident-sidebar .resident-help,
+.nurse-sidebar .nurse-care-message,
+.kitchen-sidebar .kitchen-support-card {
+  background: rgba(168, 205, 198, .13) !important;
+  border: 1px solid var(--dashboard-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.admin-search,
+.reception-search,
+.family-search,
+.resident-search,
+.nurse-search,
+.kitchen-search,
+.topbar-date,
+.reception-date,
+.family-date,
+.resident-date,
+.nurse-date,
+.kitchen-date {
+  background: rgba(144, 179, 185, .28) !important;
+  border: 1px solid var(--dashboard-line) !important;
+  color: var(--dashboard-text) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.admin-search input,
+.reception-search input,
+.family-search input,
+.resident-search input,
+.nurse-search input,
+.kitchen-search input {
+  color: var(--dashboard-text) !important;
+}
+
+.admin-search input::placeholder,
+.reception-search input::placeholder,
+.family-search input::placeholder,
+.resident-search input::placeholder,
+.nurse-search input::placeholder,
+.kitchen-search input::placeholder {
+  color: #d4e7e8;
+}
+
+.stat-card,
+.admin-panel,
+.reception-stat-card,
+.reception-panel,
+.family-stat-card,
+.family-panel,
+.resident-stat-card,
+.resident-panel,
+.nurse-stat-card,
+.nurse-overview-panel,
+.nurse-health-summary,
+.kitchen-stat-card,
+.kitchen-panel,
+.kitchen-section,
+[class*="-overview-grid"] > [class*="-panel"],
+[class*="-table-panel"] {
+  background: var(--dashboard-panel) !important;
+  border: 1px solid var(--dashboard-line) !important;
+  color: var(--dashboard-text) !important;
+  box-shadow:
+    0 16px 38px rgba(12, 48, 58, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+}
+
+.stat-card,
+.reception-stat-card,
+.family-stat-card,
+.resident-stat-card,
+.nurse-stat-card,
+.kitchen-stat-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.stat-card:nth-child(2),
+.reception-stat-card:nth-child(2),
+.family-stat-card:nth-child(2),
+.resident-stat-card:nth-child(2),
+.nurse-stat-card:nth-child(2),
+.kitchen-stat-card:nth-child(2) {
+  background: rgba(8, 52, 58, .80) !important;
+}
+
+.stat-card:nth-child(3),
+.reception-stat-card:nth-child(3),
+.family-stat-card:nth-child(3),
+.resident-stat-card:nth-child(3),
+.nurse-stat-card:nth-child(3),
+.kitchen-stat-card:nth-child(3) {
+  background: rgba(8, 52, 58, .80) !important;
+}
+
+.stat-card:nth-child(4),
+.reception-stat-card:nth-child(4),
+.family-stat-card:nth-child(4),
+.resident-stat-card:nth-child(4),
+.nurse-stat-card:nth-child(4),
+.kitchen-stat-card:nth-child(4) {
+  background: rgba(8, 52, 58, .80) !important;
+}
+
+.panel-heading h3,
+.reception-panel-heading h3,
+.family-panel-heading h3,
+.resident-panel-heading h3,
+.nurse-panel-heading h3,
+.kitchen-panel-heading h3,
+.stat-card strong,
+.reception-stat-card strong,
+.family-stat-card strong,
+.resident-stat-card strong,
+.nurse-stat-card strong,
+.kitchen-stat-card strong {
+  color: var(--dashboard-text) !important;
+}
+
+.stat-card span,
+.stat-card p,
+.stat-detail,
+.reception-stat-card span,
+.family-stat-card span,
+.resident-stat-card span,
+.nurse-stat-card span,
+.kitchen-stat-card span,
+.panel-heading p,
+.reception-panel-heading p,
+.family-panel-heading p,
+.resident-panel-heading p,
+.nurse-panel-heading p,
+.kitchen-panel-heading p {
+  color: var(--dashboard-muted) !important;
+}
+
+.admin-primary-button,
+.reception-primary-button,
+.family-primary-button,
+.resident-primary-button,
+.nurse-primary-button,
+.kitchen-primary-button,
+.panel-more,
+.reception-link-button,
+.family-link-button,
+.resident-link-button,
+.nurse-link-button,
+.kitchen-link-button {
+  background: linear-gradient(135deg, rgba(57, 220, 181, .92), rgba(38, 176, 151, .84)) !important;
+  border: 1px solid rgba(195, 255, 238, .34) !important;
+  color: #073f43 !important;
+  box-shadow: 0 9px 22px rgba(25, 151, 126, .16);
+}
+
+.admin-primary-button:hover,
+.reception-primary-button:hover,
+.family-primary-button:hover,
+.resident-primary-button:hover,
+.nurse-primary-button:hover,
+.kitchen-primary-button:hover,
+.panel-more:hover,
+.reception-link-button:hover,
+.family-link-button:hover,
+.resident-link-button:hover,
+.nurse-link-button:hover,
+.kitchen-link-button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.status-pill,
+.reception-status,
+.family-status,
+.resident-status,
+.nurse-status,
+.kitchen-status,
+.reception-pending-pill {
+  border: 1px solid transparent;
+  box-shadow: 0 5px 14px rgba(12, 48, 58, .10);
+}
+
+.status-pill.high,
+.reception-status-rejected,
+.status-danger,
+.emergency-dot {
+  background: rgba(226, 112, 122, .92) !important;
+  color: #fff5f5 !important;
+}
+
+.status-pill.medium,
+.reception-status-under-review,
+.status-warning,
+.monitoring {
+  background: rgba(239, 187, 116, .92) !important;
+  color: #554127 !important;
+}
+
+.status-pill.low,
+.status-pill.approved,
+.reception-status-approved,
+.status-success,
+.active {
+  background: rgba(115, 218, 184, .92) !important;
+  color: #174b43 !important;
+}
+
+.status-pill.pending,
+.reception-status-pending,
+.status-info {
+  background: rgba(121, 174, 232, .86) !important;
+  color: #eef7ff !important;
+}
+
+.resident-table-wrap,
+.reception-table-wrap,
+.family-table-wrap,
+.nurse-table-wrap,
+.kitchen-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+
+.resident-table,
+.reception-table,
+.family-table,
+.nurse-table,
+.kitchen-table {
+  color: var(--dashboard-text);
+}
+
+.resident-table th,
+.reception-table th,
+.family-table th,
+.nurse-table th,
+.kitchen-table th {
+  background: rgba(66, 111, 122, .32);
+  color: #d8ecee;
+  border-bottom: 1px solid var(--dashboard-line);
+}
+
+.resident-table td,
+.reception-table td,
+.family-table td,
+.nurse-table td,
+.kitchen-table td {
+  border-bottom-color: rgba(220, 246, 245, .12);
+}
+
+.admin-notification-panel,
+.reception-notification-panel,
+.family-search-results,
+.family-notification-panel,
+.resident-notification-panel,
+.nurse-notification-panel,
+.kitchen-notification-panel,
+.admin-modal,
+.reception-modal,
+.family-modal,
+.resident-modal,
+.nurse-modal,
+.kitchen-modal {
+  background: rgba(55, 99, 108, .78) !important;
+  border: 1px solid var(--dashboard-line) !important;
+  color: var(--dashboard-text) !important;
+  box-shadow: 0 18px 48px rgba(10, 43, 52, .24) !important;
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+}
+
+.admin-shell input,
+.admin-shell select,
+.admin-shell textarea,
+.reception-shell input,
+.reception-shell select,
+.reception-shell textarea,
+.family-shell input,
+.family-shell select,
+.family-shell textarea,
+.resident-shell input,
+.resident-shell select,
+.resident-shell textarea,
+.nurse-layout input,
+.nurse-layout select,
+.nurse-layout textarea,
+.kitchen-layout input,
+.kitchen-layout select,
+.kitchen-layout textarea {
+  max-width: 100%;
+  background: rgba(181, 215, 217, .10) !important;
+  border-color: var(--dashboard-line) !important;
+  color: var(--dashboard-text) !important;
+}
+
+.admin-shell input::placeholder,
+.reception-shell input::placeholder,
+.family-shell input::placeholder,
+.resident-shell input::placeholder,
+.nurse-layout input::placeholder,
+.kitchen-layout input::placeholder,
+.admin-shell textarea::placeholder,
+.reception-shell textarea::placeholder,
+.family-shell textarea::placeholder,
+.resident-shell textarea::placeholder,
+.nurse-layout textarea::placeholder,
+.kitchen-layout textarea::placeholder {
+  color: #bcd7d9;
+}
+
+@media (max-width: 650px) {
+  .admin-content,
+  .reception-content,
+  .family-content,
+  .resident-content,
+  .nurse-content,
+  .kitchen-content {
+    min-width: 0;
+  }
+
+  .stat-card,
+  .reception-stat-card,
+  .family-stat-card,
+  .resident-stat-card,
+  .nurse-stat-card,
+  .kitchen-stat-card,
+  .admin-panel,
+  .reception-panel,
+  .family-panel,
+  .resident-panel,
+  .nurse-overview-panel,
+  .kitchen-panel {
+    border-radius: 14px;
+  }
+}
+
+/* High-contrast glass surfaces and page-specific image accents */
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout) {
+  color: #f8fffe;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(h1, h2, h3, h4, strong, th, td) {
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(p, small, label, time, .breadcrumb, [class*="muted"], [class*="detail"], [class*="description"]) {
+  color: #cfe6e4 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.admin-panel, .reception-panel, .family-panel, .resident-card, .resident-panel,
+  .nurse-overview-panel, .nurse-health-summary, .kitchen-panel, .meal-overview-panel,
+  .medical-panel, .emergency-table-panel, .emergency-history, .meal-table-panel,
+  .reception-table-wrap, .resident-table-wrap, .medical-table-wrap, .meal-table-wrap) {
+  background-color: rgba(8, 52, 58, .78) !important;
+  border-color: rgba(215, 250, 255, .28) !important;
+  color: #f8fffe !important;
+  box-shadow:
+    0 16px 38px rgba(0, 20, 25, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .07) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.admin-topbar, .reception-topbar, .family-topbar, .resident-topbar, .nurse-topbar, .kitchen-topbar) {
+  background: rgba(8, 52, 58, .84) !important;
+  border-color: rgba(215, 250, 255, .28) !important;
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.topbar-left h1, .reception-topbar-left h1, .family-topbar-left h1, .resident-topbar-left h1,
+  .nurse-topbar h2, .kitchen-topbar-left h1, .breadcrumb, .reception-breadcrumb,
+  .family-breadcrumb, .resident-breadcrumb, .nurse-breadcrumb) {
+  color: #f8fffe !important;
+}
+
+:is(.admin-search, .reception-search, .family-search, .resident-search, .nurse-search, .kitchen-search) {
+  background: rgba(8, 40, 46, .66) !important;
+  border-color: rgba(215, 250, 255, .36) !important;
+  color: #f8fffe !important;
+}
+
+:is(.admin-search, .reception-search, .family-search, .resident-search, .nurse-search, .kitchen-search) input {
+  background: transparent !important;
+  border: 0 !important;
+  color: #f8fffe !important;
+}
+
+:is(.admin-search, .reception-search, .family-search, .resident-search, .nurse-search, .kitchen-search) input::placeholder {
+  color: #cfe6e4 !important;
+  opacity: 1;
+}
+
+:is(.mobile-menu-button, .reception-mobile-menu, .family-mobile-menu, .resident-mobile-menu,
+  .nurse-menu-toggle, .kitchen-menu-toggle, .notification-button, .reception-notification,
+  .family-notification, .resident-notification, .nurse-notification, .kitchen-notification) {
+  background: rgba(8, 40, 46, .72) !important;
+  border: 1px solid rgba(215, 250, 255, .36) !important;
+  color: #f8fffe !important;
+}
+
+:is(.mobile-menu-button, .reception-mobile-menu, .family-mobile-menu, .resident-mobile-menu,
+  .nurse-menu-toggle, .kitchen-menu-toggle, .notification-button, .reception-notification,
+  .family-notification, .resident-notification, .nurse-notification, .kitchen-notification) svg {
+  color: #28e0b5 !important;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+:is(.topbar-date, .reception-date, .family-date, .resident-date, .nurse-date, .kitchen-date) {
+  color: #cfe6e4 !important;
+}
+
+:is(.topbar-date, .reception-date, .family-date, .resident-date, .nurse-date, .kitchen-date) strong {
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.admin-sidebar, .reception-sidebar, .family-sidebar, .resident-sidebar, .nurse-sidebar, .kitchen-sidebar) {
+  background: rgba(5, 43, 49, .94) !important;
+  border-color: rgba(215, 250, 255, .24) !important;
+  color: #f8fffe !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:is(.admin-menu-item, .reception-menu-item, .family-menu-item, .resident-menu-item,
+  .nurse-nav-item, .kitchen-nav-item) {
+  color: #e8f6f4 !important;
+}
+
+:is(.admin-menu-item.active, .reception-menu-item.reception-active, .family-menu-item.family-active,
+  .resident-menu-item.resident-active, .nurse-nav-item.active, .kitchen-nav-item.active) {
+  background: linear-gradient(120deg, #28e0b5, #09b99b) !important;
+  border-color: rgba(213, 255, 245, .44) !important;
+  color: #042a2e !important;
+  box-shadow: 0 7px 20px rgba(9, 185, 155, .26);
+}
+
+:is(.admin-menu-item.active, .reception-menu-item.reception-active, .family-menu-item.family-active,
+  .resident-menu-item.resident-active, .nurse-nav-item.active, .kitchen-nav-item.active)
+:is(span, svg) {
+  color: #042a2e !important;
+}
+
+:is(.admin-primary-button, .reception-primary-button, .family-primary-button, .resident-primary-button,
+  .nurse-primary-button, .kitchen-primary-button, .medical-add-button, .meal-primary-button,
+  .emergency-primary, .admin-shell .primary-button, .reception-shell .primary-button) {
+  background: linear-gradient(120deg, #28e0b5, #09b99b) !important;
+  border: 1px solid rgba(215, 250, 255, .38) !important;
+  color: #042a2e !important;
+}
+
+:is(.admin-primary-button, .reception-primary-button, .family-primary-button, .resident-primary-button,
+  .nurse-primary-button, .kitchen-primary-button, .medical-add-button, .meal-primary-button,
+  .emergency-primary) svg {
+  color: #042a2e !important;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+svg {
+  stroke-width: 2.1;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.stat-icon, .reception-stat-icon, .family-summary-icon, .family-resident-mark, .resident-summary-icon,
+  .nurse-stat-icon, .nurse-panel-icon, .medical-stat-icon, .medical-detail-icon, .meal-stat-icon,
+  .meal-schedule-icon, .emergency-notice-icon, .emergency-detail-icon, .emergency-avatar,
+  .kitchen-meal-icon, .kitchen-task-icon) {
+  background: rgba(40, 224, 181, .18) !important;
+  border: 1px solid rgba(215, 250, 255, .20);
+  color: #28e0b5 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.stat-icon, .reception-stat-icon, .family-summary-icon, .family-resident-mark, .resident-summary-icon,
+  .nurse-stat-icon, .nurse-panel-icon, .medical-stat-icon, .medical-detail-icon, .meal-stat-icon,
+  .meal-schedule-icon, .emergency-notice-icon, .emergency-detail-icon, .emergency-avatar,
+  .kitchen-meal-icon, .kitchen-task-icon) svg {
+  color: #28e0b5 !important;
+  stroke: currentColor;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+span[class*="status"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .visitor-pending-badge,
+  .reception-pending-pill, .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status,
+  .ndct-status, .na-status, .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status,
+  .kf-status-button, .resident-request-status, .resident-reminder-badge) {
+  background: rgba(42, 83, 91, .94) !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  color: #f8fffe !important;
+  box-shadow: 0 4px 12px rgba(0, 20, 25, .16);
+  font-weight: 700;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="pending"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="monitoring"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="under-review"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="draft"] {
+  background: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="high"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="critical"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="rejected"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .visitor-pending-badge, .reception-pending-pill, .nr-status, .nms-status, .nmr-status,
+  .nho-status, .nea-status, .ndct-status, .na-status, .ks-status, .kitchen-task-status,
+  .kmd-request-status, .ki-status, .kf-status-button, .resident-request-status,
+  .resident-reminder-badge)[class*="danger"] {
+  background: #ff5c6c !important;
+  color: #2e0b11 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="active"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="occupied"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="approved"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="completed"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="stable"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="received"] {
+  background: #28e0b5 !important;
+  color: #042a2e !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="low"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="resolved"] {
+  background: #28e0b5 !important;
+  color: #042a2e !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.priority-badge, .emergency-status, .status-pill, .nea-status)[class*="high"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.priority-badge, .emergency-status, .status-pill, .nea-status)[class*="critical"] {
+  background: #ff5c6c !important;
+  color: #2e0b11 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.priority-badge, .emergency-status, .status-pill, .nea-status)[class*="medium"] {
+  background: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="available"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="suitable"]:not([class*="not-suitable"]) {
+  background: #28e0b5 !important;
+  color: #042a2e !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="declined"],
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.status-pill, .admission-status, .visitor-status, .staff-status, .room-status, .priority-badge,
+  .emergency-status, .meal-status-badge, .meal-type-badge, .reception-status, .family-status,
+  .nr-status, .nms-status, .nmr-status, .nho-status, .nea-status, .ndct-status, .na-status,
+  .ks-status, .kitchen-task-status, .kmd-request-status, .ki-status, .kf-status-button,
+  .resident-request-status)[class*="not-suitable"] {
+  background: #ff5c6c !important;
+  color: #2e0b11 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(.admin-panel, .reception-panel, .family-panel, .resident-card, .resident-panel,
+  .nurse-overview-panel, .nurse-health-summary, .kitchen-panel, .meal-overview-panel,
+  .medical-panel, .emergency-table-panel, .emergency-history, .meal-table-panel) {
+  background-color: rgba(8, 52, 58, .78) !important;
+  color: #f8fffe !important;
+}
+
+.admin-shell .welcome-row {
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgba(215, 250, 255, .28);
+  border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(8, 40, 46, .95) 0%, rgba(8, 44, 50, .86) 42%, rgba(8, 44, 50, .16) 100%),
+    url('/src/assets/images/dashboard-hero.jpg') right 42% / cover no-repeat;
+  box-shadow: 0 18px 42px rgba(0, 20, 25, .22);
+}
+
+.admin-shell .stat-trend {
+  background: rgba(40, 224, 181, .94) !important;
+  color: #042a2e !important;
+  border: 1px solid rgba(215, 250, 255, .40);
+}
+
+.admin-shell .welcome-kicker,
+.nurse-layout .nurse-overview-kicker,
+.admin-shell .medical-kicker,
+.admin-shell .emergency-kicker,
+.admin-shell .meal-kicker,
+.admin-shell .visitor-kicker,
+.admin-shell .admission-kicker,
+.admin-shell .reports-kicker,
+.admin-shell .settings-kicker,
+.admin-shell .room-kicker,
+.admin-shell .resident-kicker,
+.admin-shell .staff-kicker,
+.admin-shell .reminder-kicker,
+.nurse-layout .nurse-menu-label,
+.admin-shell .sidebar-section-label,
+.reception-shell .reception-section-label,
+.family-shell .family-section-label,
+.resident-shell .resident-section-label,
+.kitchen-layout .kitchen-menu-label {
+  color: #6fffd8 !important;
+}
+
+.nurse-layout .nurse-welcome,
+.admin-shell .medical-welcome,
+.admin-shell .emergency-notice {
+  border: 1px solid rgba(215, 250, 255, .28) !important;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, rgba(8, 40, 46, .94), rgba(8, 48, 54, .78)),
+    url('/src/assets/images/medical-care.jpg') center 42% / cover no-repeat !important;
+  color: #f8fffe !important;
+  box-shadow: 0 16px 36px rgba(0, 20, 25, .20);
+}
+
+.nurse-layout .nurse-welcome,
+.admin-shell .medical-welcome {
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.admin-shell .emergency-notice {
+  background:
+    linear-gradient(90deg, rgba(62, 20, 29, .92), rgba(8, 48, 54, .80)),
+    url('/src/assets/images/medical-care.jpg') center 50% / cover no-repeat !important;
+}
+
+.admin-shell .care-panel {
+  background:
+    linear-gradient(105deg, rgba(8, 40, 46, .92), rgba(8, 52, 58, .78)),
+    url('/src/assets/images/medical-care.jpg') center / cover no-repeat !important;
+}
+
+.admin-shell .meal-overview-panel,
+.resident-shell .resident-todays-meals,
+.kitchen-layout .kitchen-overview-panel {
+  background:
+    linear-gradient(110deg, rgba(8, 40, 46, .94), rgba(8, 52, 58, .82)),
+    url('/src/assets/images/meals.jpg') center 48% / cover no-repeat !important;
+}
+
+.family-shell .family-next-visit,
+.family-shell .family-visit-card,
+.family-shell .family-update-card,
+.resident-shell .resident-welcome {
+  background:
+    linear-gradient(110deg, rgba(8, 40, 46, .94), rgba(8, 52, 58, .76)),
+    url('/src/assets/images/community.jpg') center / cover no-repeat !important;
+}
+
+.family-shell .family-resident-card,
+.resident-shell .resident-mood-card,
+.nurse-layout .nurse-health-summary {
+  background:
+    linear-gradient(110deg, rgba(8, 40, 46, .94), rgba(8, 52, 58, .76)),
+    url('/src/assets/images/seniors-hands.jpg') center 44% / cover no-repeat !important;
+}
+
+.admin-shell .admin-search,
+.admin-shell .topbar-date,
+.admin-shell .notification-button,
+.nurse-layout .nurse-menu-toggle,
+.nurse-layout .nurse-notification,
+.nurse-layout .nurse-date,
+.reception-shell .reception-mobile-menu,
+.family-shell .family-mobile-menu,
+.resident-shell .resident-mobile-menu,
+.kitchen-layout .kitchen-mobile-menu {
+  background-color: rgba(5, 40, 46, .78) !important;
+  border-color: rgba(215, 250, 255, .34) !important;
+  color: #f8fffe !important;
+}
+
+.admin-shell .admin-search svg,
+.admin-shell .notification-button svg,
+.nurse-layout .nurse-menu-toggle svg,
+.nurse-layout .nurse-notification svg,
+.kitchen-layout .kitchen-menu-toggle svg,
+.kitchen-layout .kitchen-notification svg,
+.reception-shell .reception-mobile-menu svg,
+.family-shell .family-mobile-menu svg,
+.resident-shell .resident-mobile-menu svg,
+.kitchen-layout .kitchen-mobile-menu svg {
+  color: #28e0b5 !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(input, select, textarea) {
+  background-color: rgba(8, 37, 43, .70) !important;
+  border-color: rgba(215, 250, 255, .32) !important;
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout)
+:is(input, textarea)::placeholder {
+  color: #cfe6e4 !important;
+  opacity: 1;
+}
+
+:is(.admin-shell, .reception-shell, .family-shell, .resident-shell, .nurse-layout, .kitchen-layout) select option {
+  background: #08383e;
+  color: #f8fffe;
+}
+
+.resident-shell .resident-emergency-banner {
+  border: 1px solid rgba(255, 92, 108, .52);
+  background:
+    linear-gradient(100deg, rgba(61, 18, 26, .92), rgba(8, 40, 46, .84)),
+    url('/src/assets/images/medical-care.jpg') center / cover no-repeat;
+  color: #f8fffe;
+}
+
+.resident-shell .resident-emergency-banner :is(strong, span:not(.resident-emergency-symbol)) {
+  color: #f8fffe !important;
+}
+
+.kitchen-layout :is(.kitchen-menu-toggle, .kitchen-notification) {
+  background-color: rgba(5, 40, 46, .78) !important;
+  border-color: rgba(215, 250, 255, .34) !important;
+  color: #f8fffe !important;
+}
+
+@media (max-width: 650px) {
+  .admin-shell .welcome-row {
+    background-position: center, 66% center;
+  }
+
+  .admin-shell .welcome-row > div {
+    max-width: 100%;
+  }
+
+  .nurse-layout .nurse-welcome,
+  .admin-shell .medical-welcome {
+    background-position: center, 62% center;
+  }
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout) {
+  color: #f8fffe;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(table, thead, tbody, tr, th, td) {
+  border-color: rgba(215, 250, 255, .16) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  table {
+  background-color: rgba(8, 52, 58, .82) !important;
+  color: #f4fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(thead, thead tr, thead th) {
+  background-color: #06353a !important;
+  color: #d7f5f1 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody tr {
+  background-color: rgba(8, 52, 58, .88) !important;
+  color: #f4fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody tr:nth-child(even) {
+  background-color: rgba(14, 64, 70, .88) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(th, td) {
+  color: #f4fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody td {
+  background-color: transparent !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody td * {
+  color: #f4fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody td :is(small, p, .muted, [class*="secondary"], [class*="meta"]) {
+  color: #b8dcd9 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-notice"], [class*="-banner"],
+    [class*="-modal"], [class*="-drawer"], [class*="-dialog"], [class*="-details"]) {
+  background-color: rgba(8, 52, 58, .82) !important;
+  border-color: rgba(215, 250, 255, .28) !important;
+  color: #f8fffe !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-notice"], [class*="-banner"],
+    [class*="-modal"], [class*="-drawer"], [class*="-dialog"], [class*="-details"])
+  :is(h1, h2, h3, h4, strong, b, [class*="title"], [class*="name"], [class*="value"]) {
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-notice"], [class*="-banner"],
+    [class*="-modal"], [class*="-drawer"], [class*="-dialog"], [class*="-details"])
+  :is(small, p, [class*="description"], [class*="subtitle"], [class*="meta"], [class*="label"]) {
+  color: #cfe6e4 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="stat-icon"], [class*="summary-icon"], [class*="detail-icon"], [class*="notice-icon"],
+    [class*="meal-icon"], [class*="appointment-icon"], [class*="request-icon"], [class*="reminder-icon"],
+    [class*="profile-info-icon"], [class*="security-icon"], [class*="icon-box"]) {
+  background-color: rgba(40, 224, 181, .14) !important;
+  border-color: rgba(40, 224, 181, .35) !important;
+  color: #28e0b5 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="stat-icon"], [class*="summary-icon"], [class*="detail-icon"], [class*="notice-icon"],
+    [class*="meal-icon"], [class*="appointment-icon"], [class*="request-icon"], [class*="reminder-icon"],
+    [class*="profile-info-icon"], [class*="security-icon"], [class*="icon-box"]) svg {
+  color: #28e0b5 !important;
+  stroke: #28e0b5 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(span[class*="status"], [class*="badge"], [class*="pill"], button[class*="status"]) {
+  background-color: rgba(215, 250, 255, .12) !important;
+  border-color: rgba(215, 250, 255, .3) !important;
+  color: #f8fffe !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="pending"], [class*="monitoring"], [class*="medium"], [class*="warning"], [class*="draft"]):is(span[class*="status"], [class*="badge"], [class*="pill"], button[class*="status"]) {
+  background-color: #fbbf24 !important;
+  border-color: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="active"], [class*="stable"], [class*="occupied"], [class*="approved"], [class*="completed"], [class*="available"], [class*="resolved"], [class*="low"], [class*="received"]):is(span[class*="status"], [class*="badge"], [class*="pill"], button[class*="status"]) {
+  background-color: #28e0b5 !important;
+  border-color: #28e0b5 !important;
+  color: #042a2e !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="emergency"], [class*="critical"], [class*="rejected"], [class*="declined"], [class*="danger"], [class*="not-suitable"], [class*="high"]):is(span[class*="status"], [class*="badge"], [class*="pill"], button[class*="status"]) {
+  background-color: #ff5c6c !important;
+  border-color: #ff5c6c !important;
+  color: #fff !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(label[class*="filter"], [class*="search"]:not(p):not(input)) {
+  background-color: rgba(8, 52, 58, .78) !important;
+  border-color: rgba(215, 250, 255, .28) !important;
+  color: #cfe6e4 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, select, textarea) {
+  background-color: rgba(5, 42, 47, .88) !important;
+  border-color: rgba(215, 250, 255, .32) !important;
+  color: #f8fffe !important;
+  color-scheme: dark;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, textarea)::placeholder {
+  color: #b8dcd9 !important;
+  opacity: 1;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, select, textarea):disabled {
+  opacity: .68;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button, a, [role="button"]) svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="view"], a[class*="view"]) {
+  background-color: rgba(40, 224, 181, .14) !important;
+  color: #6fffd8 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="edit"], a[class*="edit"]) {
+  background-color: rgba(251, 191, 36, .14) !important;
+  color: #fbbf24 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="delete"], a[class*="delete"]) {
+  background-color: rgba(255, 92, 108, .16) !important;
+  color: #ff7a87 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[aria-label*="close" i], button[class*="close"], [class*="modal-backdrop"]) {
+  color: #f8fffe !important;
+}
+
+.resident-shell .resident-emergency-banner,
+.resident-shell .resident-emergency-card {
+  background-color: rgba(78, 25, 35, .92) !important;
+  border-color: rgba(255, 92, 108, .48) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout) {
+  color: var(--oh-primary);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-table-wrap"], [class*="-notice"],
+    [class*="-banner"], [class*="-section"], [class*="-alert"]) {
+  background-color: var(--oh-glass) !important;
+  border-color: var(--oh-line) !important;
+  color: var(--oh-primary) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(.family-booking-form, .resident-meal-form, [class*="-form-card"]) {
+  background-color: var(--oh-glass) !important;
+  border-color: var(--oh-line) !important;
+  color: var(--oh-primary) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-row"], [class*="-item"], [class*="-entry"], [class*="-summary"]) {
+  color: var(--oh-primary);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-table-wrap"], [class*="-notice"],
+    [class*="-banner"], [class*="-section"], [class*="-alert"])
+  :is(h1, h2, h3, h4, strong, b, [class*="title"], [class*="name"], [class*="value"]) {
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-table-wrap"], [class*="-notice"],
+    [class*="-banner"], [class*="-section"], [class*="-alert"])
+  :is(small, p, time, [class*="description"], [class*="subtitle"], [class*="meta"], [class*="timestamp"]) {
+  color: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="muted"], [class*="timestamp"], time) {
+  color: var(--oh-muted) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(table, thead, tbody, tr, th, td) {
+  border-color: rgba(215, 250, 255, .2) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  table {
+  background-color: var(--oh-glass) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(thead, thead tr, thead th) {
+  background-color: #06353a !important;
+  color: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody tr {
+  background-color: rgba(11, 56, 63, .92) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody tr:nth-child(even) {
+  background-color: rgba(16, 75, 87, .78) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(th, td) {
+  background-color: transparent !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  tbody td :is(small, p, time, [class*="meta"], [class*="secondary"], [class*="muted"]) {
+  color: var(--oh-muted) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, select, textarea) {
+  background-color: rgba(4, 42, 47, .92) !important;
+  border-color: rgba(215, 250, 255, .34) !important;
+  color: var(--oh-primary) !important;
+  color-scheme: dark;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, textarea)::placeholder {
+  color: var(--oh-muted) !important;
+  opacity: 1;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(input, select, textarea):disabled {
+  opacity: .72;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(.admin-topbar, .nurse-topbar, .reception-topbar, .family-topbar, .resident-topbar, .kitchen-topbar)
+  :is(button, [role="button"]) {
+  border-color: rgba(215, 250, 255, .34) !important;
+  background-color: rgba(5, 42, 47, .82) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button, a, [role="button"]) svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 2;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="stat-icon"], [class*="summary-icon"], [class*="detail-icon"], [class*="notice-icon"],
+    [class*="meal-icon"], [class*="appointment-icon"], [class*="request-icon"], [class*="reminder-icon"],
+    [class*="profile-info-icon"], [class*="security-icon"], [class*="icon-box"]) {
+  border-color: rgba(40, 224, 181, .4) !important;
+  background-color: rgba(40, 224, 181, .16) !important;
+  color: var(--oh-mint) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="stat-icon"], [class*="summary-icon"], [class*="detail-icon"], [class*="notice-icon"],
+    [class*="meal-icon"], [class*="appointment-icon"], [class*="request-icon"], [class*="reminder-icon"],
+    [class*="profile-info-icon"], [class*="security-icon"], [class*="icon-box"]) svg {
+  color: var(--oh-mint) !important;
+  stroke: var(--oh-mint) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="status"], [class*="badge"], [class*="pill"]) {
+  border-color: rgba(215, 250, 255, .28) !important;
+  background-color: rgba(16, 75, 87, .8) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="status"], [class*="badge"], [class*="pill"]):is([class*="pending"], [class*="monitoring"], [class*="warning"], [class*="medium"], [class*="rescheduled"], [class*="draft"]) {
+  border-color: #fbbf24 !important;
+  background-color: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="status"], [class*="badge"], [class*="pill"]):is([class*="active"], [class*="stable"], [class*="occupied"], [class*="approved"], [class*="completed"], [class*="available"], [class*="resolved"], [class*="low"], [class*="received"]) {
+  border-color: var(--oh-mint) !important;
+  background-color: var(--oh-mint) !important;
+  color: var(--oh-ink) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="status"], [class*="badge"], [class*="pill"]):is([class*="emergency"], [class*="critical"], [class*="rejected"], [class*="declined"], [class*="danger"], [class*="not-suitable"], [class*="high"]) {
+  border-color: #ff5c6c !important;
+  background-color: #ff5c6c !important;
+  color: #fff !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is([class*="search"], [class*="filter"], [class*="date-control"]) {
+  border-color: rgba(215, 250, 255, .3) !important;
+  background-color: var(--oh-nested) !important;
+  color: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="primary"], button[class*="submit"], button[class*="save"], a[class*="primary"]) {
+  border-color: rgba(180, 255, 245, .42) !important;
+  background: linear-gradient(100deg, #37e1b6, #08c49f) !important;
+  color: var(--oh-ink) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="view"], a[class*="view"]) {
+  background-color: rgba(40, 224, 181, .16) !important;
+  color: #83ffdf !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="edit"], a[class*="edit"]) {
+  background-color: rgba(251, 191, 36, .16) !important;
+  color: #fbbf24 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  :is(button[class*="delete"], a[class*="delete"], button[class*="decline"], a[class*="decline"]) {
+  background-color: rgba(255, 92, 108, .18) !important;
+  color: #ff8490 !important;
+}
+
+.resident-shell :is(.resident-emergency-banner, .resident-emergency-card, .resident-confirm-dialog),
+.admin-shell :is(.emergency-modal, .emergency-details-modal),
+.nurse-layout :is(.nea-modal, [class*="emergency-alert"]) {
+  background-color: rgba(66, 26, 36, .94) !important;
+  border-color: rgba(255, 92, 108, .5) !important;
+  color: var(--oh-primary) !important;
+}
+
+.reception-shell .reception-room-stats article,
+.family-shell .family-booking-info,
+.resident-shell :is(.resident-profile-contact-shortcut, .resident-recent-requests, .resident-emergency-call) {
+  background-color: var(--oh-glass) !important;
+  border-color: var(--oh-line) !important;
+  color: var(--oh-primary) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.resident-shell :is(.resident-request-icon, .resident-request-error, .resident-sos-disclaimer) {
+  border-color: rgba(255, 92, 108, .42) !important;
+  background-color: rgba(66, 26, 36, .92) !important;
+  color: #ffd7db !important;
+}
+
+.resident-shell :is(.resident-calendar-color, .resident-appointment-date-tile) {
+  border-color: #fbbf24 !important;
+  background-color: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+.admin-shell :is(.progress-track, .reports-bar-track, .reports-metric-track, .room-occupancy-track),
+.nurse-layout .nurse-progress-track {
+  background-color: rgba(16, 75, 87, .9) !important;
+  border-color: rgba(215, 250, 255, .24) !important;
+}
+
+.admin-shell :is(.care-progress, .reports-bar-fill),
+.nurse-layout .nurse-progress-fill {
+  background: linear-gradient(90deg, var(--oh-mint-2), var(--oh-mint)) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(article, [class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-table-wrap"], [class*="-notice"],
+    [class*="-banner"], [class*="-section"], [class*="-alert"], [class*="-popover"],
+    [class*="-dropdown"], [class*="-notification-panel"], [class*="-search-results"]) {
+  border-color: var(--oh-line) !important;
+  background-color: var(--oh-glass) !important;
+  color: var(--oh-primary) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="-row"], [class*="-entry"], [class*="-summary"], [class*="-detail-item"],
+    [class*="-info"], [class*="-result"], [class*="-option"]) {
+  border-color: rgba(215, 250, 255, .26) !important;
+  background-color: var(--oh-nested) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-banner"], [class*="-notice"], article)
+  :is(h1, h2, h3, h4, strong, b, [class*="title"], [class*="name"], [class*="value"]) {
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(h1, h2, h3, h4, strong, b) {
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(p, label, small, time) {
+  color: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="-card"], [class*="-panel"], [class*="-modal"], [class*="-drawer"],
+    [class*="-dialog"], [class*="-details"], [class*="-banner"], [class*="-notice"], article)
+  :is(small, p, time, [class*="description"], [class*="subtitle"], [class*="meta"], [class*="timestamp"]) {
+  color: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="muted"], [class*="timestamp"], time) {
+  color: var(--oh-muted) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]) {
+  border: 1px solid rgba(215, 250, 255, .35) !important;
+  background: rgba(16, 75, 87, .88) !important;
+  color: var(--oh-primary) !important;
+  font-weight: 650;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]) svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="primary"], [class*="submit"],
+    [class*="save"], [class*="add"], [class*="create"], [class*="approve"], [class*="check-in"],
+    [class*="check-out"], [class*="export"], [class*="accept"], [class*="complete"], [class*="resolve"],
+    [class*="assign"], [class*="generate"]) {
+  border-color: rgba(180, 255, 245, .5) !important;
+  background: linear-gradient(100deg, #37e1b6, #08c49f) !important;
+  color: var(--oh-ink) !important;
+  font-weight: 750 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="primary"], [class*="submit"],
+    [class*="save"], [class*="add"], [class*="create"], [class*="approve"], [class*="check-in"],
+    [class*="check-out"], [class*="export"], [class*="accept"], [class*="complete"], [class*="resolve"],
+    [class*="assign"], [class*="generate"]) svg {
+  color: var(--oh-ink) !important;
+  stroke: var(--oh-ink) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="reject"], [class*="decline"],
+    [class*="delete"], [class*="remove"], [class*="danger"], [class*="emergency"], [class*="sos"]) {
+  border-color: rgba(255, 92, 108, .55) !important;
+  background: rgba(255, 92, 108, .2) !important;
+  color: #ffd7db !important;
+  font-weight: 700 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="reject"], [class*="decline"],
+    [class*="delete"], [class*="remove"], [class*="danger"], [class*="emergency"], [class*="sos"]) svg {
+  color: #ffd7db !important;
+  stroke: #ffd7db !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="active"], [class*="selected"], [aria-selected="true"], [aria-pressed="true"]) {
+  border-color: rgba(180, 255, 245, .5) !important;
+  background: linear-gradient(100deg, #37e1b6, #08c49f) !important;
+  color: var(--oh-ink) !important;
+  font-weight: 750 !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="active"], [class*="selected"], [aria-selected="true"], [aria-pressed="true"]) svg {
+  color: var(--oh-ink) !important;
+  stroke: var(--oh-ink) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="status"], [class*="badge"], [class*="pill"]) :is(span, strong, small, svg) {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):not(:disabled):hover {
+  border-color: rgba(215, 250, 255, .58) !important;
+  background-color: rgba(16, 75, 87, .98) !important;
+  color: var(--oh-primary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="primary"], [class*="submit"],
+    [class*="save"], [class*="add"], [class*="create"], [class*="approve"], [class*="check-in"],
+    [class*="check-out"], [class*="export"], [class*="accept"], [class*="complete"], [class*="resolve"],
+    [class*="assign"], [class*="generate"]):not(:disabled):hover {
+  border-color: rgba(215, 250, 255, .7) !important;
+  background: linear-gradient(100deg, #56edc8, #19caa9) !important;
+  color: var(--oh-ink) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):is([class*="reject"], [class*="decline"],
+    [class*="delete"], [class*="remove"], [class*="danger"], [class*="emergency"], [class*="sos"]):not(:disabled):hover {
+  border-color: #ff7f8c !important;
+  background: rgba(255, 92, 108, .34) !important;
+  color: #fff !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):focus-visible {
+  outline: 3px solid var(--oh-mint) !important;
+  outline-offset: 2px;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):disabled {
+  border-color: rgba(215, 250, 255, .24) !important;
+  background: rgba(16, 75, 87, .72) !important;
+  box-shadow: none !important;
+  color: var(--oh-secondary) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(button, a[role="button"], [role="button"]):disabled svg {
+  color: var(--oh-secondary) !important;
+  stroke: var(--oh-secondary) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is([class*="modal-backdrop"], [class*="drawer-backdrop"]) {
+  background-color: rgba(0, 20, 25, .76) !important;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout)
+  main :is(select, [role="listbox"], [class*="-dropdown"], [class*="-popover"],
+    [class*="-notification-panel"], [class*="-search-results"]) {
+  background-color: var(--oh-glass) !important;
+  border-color: var(--oh-line) !important;
+  color: var(--oh-primary) !important;
+  color-scheme: dark;
+}
+
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout) option,
+:is(.admin-shell, .nurse-layout, .reception-shell, .family-shell, .resident-shell, .kitchen-layout) [role="option"] {
+  background-color: #06353a !important;
+  color: var(--oh-primary) !important;
+}
+
+.auth-page :is(a, button, input, textarea):focus-visible,
+.pending-page a:focus-visible {
+  outline: 3px solid var(--oh-mint) !important;
+  outline-offset: 2px;
+}
+
+.auth-card button:disabled {
+  border: 1px solid rgba(215, 250, 255, .24) !important;
+  background: rgba(16, 75, 87, .72) !important;
+  box-shadow: none !important;
+  color: var(--oh-secondary) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+.auth-card button:disabled svg {
+  color: var(--oh-secondary) !important;
+  stroke: var(--oh-secondary) !important;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button),
+.reception-shell .reception-check-page .reception-table .reception-action-neutral {
+  border: 1px solid rgba(180, 255, 245, .5) !important;
+  background: linear-gradient(100deg, #37e1b6, #08c49f) !important;
+  color: #00383b !important;
+  font-weight: 750 !important;
+  box-shadow: 0 4px 12px rgba(17, 206, 166, .16);
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button) svg,
+.reception-shell .reception-check-page .reception-table .reception-action-neutral svg {
+  color: #00383b !important;
+  stroke: #00383b !important;
+}
+
+.reception-shell :is(.reception-row-actions .reception-action-neutral, .reception-link-button, .reception-panel-action) {
+  border: 1px solid rgba(215, 250, 255, .35) !important;
+  border-radius: 7px;
+  background: rgba(16, 75, 87, .85) !important;
+  color: #f3ffff !important;
+  font-weight: 700 !important;
+  text-decoration: none;
+}
+
+.reception-shell :is(.reception-row-actions .reception-action-neutral, .reception-link-button, .reception-panel-action) svg {
+  color: #f3ffff !important;
+  stroke: #f3ffff !important;
+}
+
+.reception-shell .reception-action-decline {
+  border: 1px solid rgba(255, 92, 108, .55) !important;
+  background: rgba(255, 92, 108, .2) !important;
+  color: #ffd7db !important;
+  font-weight: 700 !important;
+}
+
+.reception-shell .reception-action-decline svg {
+  color: #ffd7db !important;
+  stroke: #ffd7db !important;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button,
+  .reception-action-neutral, .reception-action-decline, .reception-link-button, .reception-panel-action) {
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button):not(:disabled):hover,
+.reception-shell .reception-check-page .reception-table .reception-action-neutral:not(:disabled):hover {
+  background: linear-gradient(100deg, #56edc8, #19caa9) !important;
+  border-color: rgba(215, 250, 255, .7) !important;
+  color: #00383b !important;
+}
+
+.reception-shell :is(.reception-row-actions .reception-action-neutral, .reception-link-button, .reception-panel-action):not(:disabled):hover {
+  background: rgba(16, 75, 87, .98) !important;
+  border-color: rgba(215, 250, 255, .62) !important;
+  color: #f3ffff !important;
+}
+
+.reception-shell .reception-action-decline:not(:disabled):hover {
+  background: rgba(255, 92, 108, .34) !important;
+  border-color: #ff7f8c !important;
+  color: #fff !important;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button,
+  .reception-action-neutral, .reception-action-decline, .reception-link-button, .reception-panel-action):focus-visible {
+  outline: 3px solid #28e0b5 !important;
+  outline-offset: 2px;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button,
+  .reception-action-neutral, .reception-action-decline, .reception-link-button, .reception-panel-action):disabled {
+  border-color: rgba(215, 250, 255, .24) !important;
+  background: rgba(16, 75, 87, .72) !important;
+  box-shadow: none;
+  color: #d4eff0 !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.reception-shell .reception-check-page .reception-table .reception-action-neutral:disabled {
+  border-color: rgba(215, 250, 255, .24) !important;
+  background: rgba(16, 75, 87, .72) !important;
+  box-shadow: none;
+  color: #d4eff0 !important;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.reception-shell .reception-check-page .reception-table .reception-action-neutral svg {
+  color: #00383b !important;
+  stroke: #00383b !important;
+}
+
+.reception-shell .reception-check-page .reception-table .reception-action-neutral:disabled svg {
+  color: #d4eff0 !important;
+  stroke: #d4eff0 !important;
+}
+
+.reception-shell :is(.reception-action-approve, .reception-primary-button, .reception-export-button,
+  .reception-action-neutral, .reception-action-decline, .reception-link-button, .reception-panel-action):disabled svg {
+  color: #d4eff0 !important;
+  stroke: #d4eff0 !important;
+}
+
+.nurse-layout .nr-table .nr-room {
+  border: 1px solid rgba(215, 250, 255, .3) !important;
+  background: rgba(16, 75, 87, .88) !important;
+  color: #d4eff0 !important;
+}
+
+.nurse-layout .nr-table .nr-room svg {
+  color: #28e0b5 !important;
+  stroke: #28e0b5 !important;
+}
+
+.nurse-layout .nr-table .nr-condition.stable,
+.nurse-layout .nr-table .nr-status.active,
+.nurse-layout .ndct-table .ndct-priority.low,
+.nurse-layout .ndct-table .ndct-status.completed,
+.nurse-layout .nea-table .nea-priority.low,
+.nurse-layout .nea-table .nea-status.resolved {
+  border: 1px solid #28e0b5 !important;
+  background: #28e0b5 !important;
+  color: #00383b !important;
+}
+
+.nurse-layout .nr-table .nr-condition.monitoring,
+.nurse-layout .nr-table .nr-status.discharged,
+.nurse-layout .ndct-table .ndct-priority.medium,
+.nurse-layout .ndct-table .ndct-status.pending,
+.nurse-layout .nea-table .nea-priority.medium,
+.nurse-layout .nea-table .nea-status.pending {
+  border: 1px solid #fbbf24 !important;
+  background: #fbbf24 !important;
+  color: #2e1a00 !important;
+}
+
+.nurse-layout .nr-table .nr-condition.critical,
+.nurse-layout .ndct-table .ndct-priority.high,
+.nurse-layout .ndct-table .ndct-status.overdue,
+.nurse-layout .nea-table .nea-priority.critical,
+.nurse-layout .nea-table .nea-priority.high {
+  border: 1px solid #ff5c6c !important;
+  background: #ff5c6c !important;
+  color: #3b0a10 !important;
+}
+
+.nurse-layout .nea-table .nea-status.responding {
+  border: 1px solid #76b7ff !important;
+  background: #76b7ff !important;
+  color: #082846 !important;
+}
+
+.nurse-layout .nr-table :is(.nr-room, .nr-condition, .nr-status),
+.nurse-layout .ndct-table :is(.ndct-priority, .ndct-status),
+.nurse-layout .nea-table :is(.nea-priority, .nea-status) {
+  font-weight: 750 !important;
 }

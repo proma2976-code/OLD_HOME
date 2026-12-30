@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CheckCircle2, ClipboardCheck, Download, Plus } from 'lucide-react'
 
 import { readAdmissions } from '../AdminDashboard/admissionData'
+import { receptionApi } from './receptionApi'
 import {
   readReceptionAssessments,
   saveReceptionAssessments,
@@ -36,6 +37,16 @@ export default function ReceptionAssessment({ query }: Props) {
   const [result, setResult] = useState<AssessmentResult>('Pending')
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    receptionApi.getAssessments()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setAssessments(data as AssessmentRecord[])
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const filtered = useMemo(() => assessments.filter(assessment => {
     const text = `${assessment.applicationId} ${assessment.applicantName} ${assessment.notes} ${assessment.result}`.toLowerCase()
@@ -72,6 +83,13 @@ export default function ReceptionAssessment({ query }: Props) {
       notes: notes.trim(),
       result
     }
+    receptionApi.createAssessment({
+      applicationId: application.applicationId,
+      applicantName: application.fullName,
+      assessmentDate,
+      notes: notes.trim(),
+      result
+    }).catch(() => {})
     if (persist([record, ...assessments], 'Assessment recorded.')) {
       setNotes('')
       setAssessmentDate(today())
@@ -81,6 +99,7 @@ export default function ReceptionAssessment({ query }: Props) {
   }
 
   const updateResult = (assessment: AssessmentRecord, nextResult: AssessmentResult) => {
+    receptionApi.updateAssessment(assessment.id, { result: nextResult }).catch(() => {})
     const updated = assessments.map(item => item.id === assessment.id ? { ...item, result: nextResult } : item)
     persist(updated, `Assessment result updated to ${nextResult}.`)
   }

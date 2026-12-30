@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CheckCircle2, Download, FileText, Plus } from 'lucide-react'
 
 import { readAdmissions } from '../AdminDashboard/admissionData'
+import { receptionApi } from './receptionApi'
 import {
   readReceptionDocuments,
   saveReceptionDocuments,
@@ -36,6 +37,16 @@ export default function ReceptionDocuments({ query }: Props) {
   const [date, setDate] = useState(today())
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    receptionApi.getDocuments()
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) {
+          setDocuments(data as ReceptionDocument[])
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const filtered = useMemo(() => documents.filter(document => {
     const text = `${document.applicationId} ${document.applicantName} ${document.documentName} ${document.status}`.toLowerCase()
@@ -72,6 +83,13 @@ export default function ReceptionDocuments({ query }: Props) {
       status,
       date
     }
+    receptionApi.createDocument({
+      applicationId: application.applicationId,
+      applicantName: application.fullName,
+      documentName: documentName.trim(),
+      status,
+      date
+    }).catch(() => {})
     if (save([record, ...documents], 'Document record added.')) {
       setDocumentName('')
       setStatus('Received')
@@ -81,8 +99,10 @@ export default function ReceptionDocuments({ query }: Props) {
   }
 
   const updateStatus = (document: ReceptionDocument, nextStatus: ReceptionDocumentStatus) => {
+    const nextDate = nextStatus === 'Received' ? today() : document.date
+    receptionApi.updateDocument(document.id, { status: nextStatus, date: nextDate }).catch(() => {})
     const updated = documents.map(item => item.id === document.id
-      ? { ...item, status: nextStatus, date: nextStatus === 'Received' ? today() : item.date }
+      ? { ...item, status: nextStatus, date: nextDate }
       : item)
     save(updated, `Document marked ${nextStatus.toLowerCase()}.`)
   }
