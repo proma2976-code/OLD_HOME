@@ -74,3 +74,19 @@ class RoomModel(Base):
     capacity = Column(Integer, nullable=False, default=1)
     occupied = Column(Integer, nullable=False, default=0)
     status = Column(String(50), nullable=False, default="Available")
+class KitchenMealOrderModel(Base):
+    __tablename__ = "kitchen_meal_orders"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    meal = Column(String(150), nullable=False)
+    residents = Column(Integer, nullable=False, default=0)
+    status = Column(String(50), nullable=False, default="Pending")
+
+
+class KitchenDietaryProfileModel(Base):
+    __tablename__ = "kitchen_dietary_profiles"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    resident_name = Column(String(150), nullable=False)
+    diet_type = Column(String(100), nullable=False)
+    is_active = Column(Integer, nullable=False, default=1)
